@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>로켓 발사 추첨게임</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="theme-rocket">
+    <main class="app-shell">
+      <section class="control-panel" aria-label="게임 설정">
+        <header class="brand">
+          <p>Random Game Console</p>
+          <h1>로켓 발사 추첨게임</h1>
+        </header>
+
+        <label class="name-input">
+          <span>참여자 명단</span>
+          <textarea id="namesInput" spellcheck="false"></textarea>
+        </label>
+
+        <div class="file-row">
+          <label class="file-button" for="fileInput">CSV 불러오기</label>
+          <input id="fileInput" type="file" accept=".csv,.txt" />
+          <button id="sampleButton" class="ghost-button" type="button">샘플</button>
+        </div>
+
+        <div class="stats">
+          <div>
+            <span>참여자</span>
+            <strong id="playerCount">0</strong>
+          </div>
+          <div>
+            <span>남은 인원</span>
+            <strong id="activeCount">0</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="startButton" class="primary-button" type="button">게임 시작</button>
+          <button id="resetButton" class="ghost-button" type="button">초기화</button>
+        </div>
+
+        <p id="message" class="message">카운트다운 전입니다</p>
+      </section>
+
+      <section class="stage-panel" aria-label="발사대">
+        <div class="stage-top">
+          <div>
+            <p>여러 로켓 중 하나만 궤도에 오릅니다</p>
+            <h2 id="stageTitle">카운트다운 전입니다</h2>
+          </div>
+          <span id="stageBadge">로켓</span>
+        </div>
+
+        <div id="arena" class="arena" aria-live="polite">
+          <div id="effectLayer" class="effect-layer"></div>
+          <div id="board" class="board"></div>
+        </div>
+
+        <div class="winner-panel" id="winnerPanel" hidden>
+          <span>오늘의 우승자</span>
+          <strong id="winnerName">--</strong>
+          <p>궤도 진입에 성공했습니다</p>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
